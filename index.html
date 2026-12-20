@@ -264,7 +264,7 @@
     }
 
     .frame-overlay {
-      object-fit: contain;
+      object-fit: fill;
       pointer-events: none;
       display: none;
       opacity: 0.72;
@@ -437,7 +437,7 @@
           <input type="text" id="customFrameName" placeholder="Nama frame (opsional, mis. Cute Ribbon)" />
           <input type="file" id="customFrameInput" accept="image/*" multiple />
         </div>
-        <div class="choice-meta">Tips: Gunakan gambar PNG berlatar transparan agar area foto tetap terlihat jelas di hasil akhir.</div>
+        <div class="choice-meta">Tips: Gunakan gambar PNG berlatar transparan dengan ukuran sesuai rasio layout agar pas di hasil akhir.</div>
       </div>
 
       <div class="frame-grid" id="frameGrid"></div>
@@ -510,7 +510,7 @@
       <div class="adjust-grid" id="adjustGrid"></div>
 
       <div class="preview-canvas-wrap">
-        <canvas id="finalCanvas" width="900" height="1200"></canvas>
+        <canvas id="finalCanvas" width="900" height="2700"></canvas>
       </div>
 
       <div class="row">
@@ -524,10 +524,11 @@
   <script>
     const STORAGE_KEY = "photoboothShann_customFrames_v1";
 
+    // Proporsi slot & strip dibuat seimbang agar tidak gepeng
     const LAYOUTS = [
-      { id: "strip-1x4", name: "4-Cut Strip (1x4)", count: 4, cols: 1, rows: 4, slotW: 680, slotH: 250, gap: 22, pad: 42 },
-      { id: "grid-2x2", name: "2x2 Grid", count: 4, cols: 2, rows: 2, slotW: 390, slotH: 390, gap: 24, pad: 44 },
-      { id: "duo-1x2", name: "2-Photo Strip (1x2)", count: 2, cols: 1, rows: 2, slotW: 660, slotH: 470, gap: 28, pad: 46 }
+      { id: "strip-1x4", name: "4-Cut Strip (1x4)", count: 4, cols: 1, rows: 4, slotW: 760, slotH: 540, gap: 36, padX: 70, padTop: 70, padBottom: 150 },
+      { id: "grid-2x2", name: "2x2 Grid", count: 4, cols: 2, rows: 2, slotW: 480, slotH: 480, gap: 36, padX: 60, padTop: 60, padBottom: 110 },
+      { id: "duo-1x2", name: "2-Photo Strip (1x2)", count: 2, cols: 1, rows: 2, slotW: 720, slotH: 540, gap: 40, padX: 70, padTop: 70, padBottom: 130 }
     ];
 
     const DEFAULT_FRAMES = [
@@ -537,9 +538,9 @@
     ];
 
     function makeSvgFrame(borderColor, label) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
-        <rect x="18" y="18" width="864" height="1164" rx="28" fill="none" stroke="${borderColor}" stroke-width="24"/>
-        <text x="450" y="1152" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="8" fill="${borderColor}">${label}</text>
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="2700" viewBox="0 0 900 2700">
+        <rect x="20" y="20" width="860" height="2660" rx="32" fill="none" stroke="${borderColor}" stroke-width="24"/>
+        <text x="450" y="2625" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="10" fill="${borderColor}">${label}</text>
       </svg>`;
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
@@ -571,7 +572,7 @@
       mirrored: true,
       timerSec: 3,
       filter: "none",
-      showFrameOverlay: false, // Default Off agar tidak menghalangi kamera saat foto
+      showFrameOverlay: false,
       retakeIndex: null,
       shots: [null, null, null, null],
       transforms: [
@@ -702,7 +703,7 @@
         .replace(/"/g, "&quot;");
     }
 
-    function readImageAsCompressedDataUrl(file, maxDim = 1200) {
+    function readImageAsCompressedDataUrl(file, maxDim = 1800) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -721,7 +722,7 @@
             const ctx = c.getContext("2d");
             ctx.drawImage(img, 0, 0, w, h);
             const hasAlpha = file.type === "image/png" || file.type === "image/webp" || file.type === "image/gif";
-            resolve(hasAlpha ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.85));
+            resolve(hasAlpha ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.88));
           };
           img.onerror = reject;
           img.src = reader.result;
@@ -1084,8 +1085,8 @@
       const frame = getSelectedFrame();
       const canvas = document.getElementById("finalCanvas");
 
-      const width = layout.pad * 2 + layout.cols * layout.slotW + (layout.cols - 1) * layout.gap;
-      const height = layout.pad * 2 + layout.rows * layout.slotH + (layout.rows - 1) * layout.gap;
+      const width = layout.padX * 2 + layout.cols * layout.slotW + (layout.cols - 1) * layout.gap;
+      const height = layout.padTop + layout.padBottom + layout.rows * layout.slotH + (layout.rows - 1) * layout.gap;
       canvas.width = width;
       canvas.height = height;
 
@@ -1096,8 +1097,8 @@
       for (let i = 0; i < layout.count; i++) {
         const col = i % layout.cols;
         const row = Math.floor(i / layout.cols);
-        const x = layout.pad + col * (layout.slotW + layout.gap);
-        const y = layout.pad + row * (layout.slotH + layout.gap);
+        const x = layout.padX + col * (layout.slotW + layout.gap);
+        const y = layout.padTop + row * (layout.slotH + layout.gap);
 
         ctx.fillStyle = "#efe8de";
         ctx.fillRect(x, y, layout.slotW, layout.slotH);
