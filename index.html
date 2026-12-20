@@ -437,7 +437,7 @@
           <input type="text" id="customFrameName" placeholder="Nama frame (opsional, mis. Cute Ribbon)" />
           <input type="file" id="customFrameInput" accept="image/*" multiple />
         </div>
-        <div class="choice-meta">Tips: Gunakan gambar PNG berlatar transparan dengan kualitas tinggi agar hasil tajam dan tidak gepeng.</div>
+        <div class="choice-meta">Ukuran kanvas: 1×4 (600×1800), 2×2 (1200×1800), 1×3 (800×1800), Polaroid (1200×1200).</div>
       </div>
 
       <div class="frame-grid" id="frameGrid"></div>
@@ -510,7 +510,7 @@
       <div class="adjust-grid" id="adjustGrid"></div>
 
       <div class="preview-canvas-wrap">
-        <canvas id="finalCanvas" width="608" height="2198"></canvas>
+        <canvas id="finalCanvas" width="600" height="1800"></canvas>
       </div>
 
       <div class="row">
@@ -526,10 +526,60 @@
   <script>
     const STORAGE_KEY = "photoboothShann_customFrames_v1";
 
+    // Ukuran kanvas mengikuti spesifikasi:
+    // 1x4 vertical: 600x1800 (1:3)
+    // 2x2 grid: 1200x1800 (2:3)
+    // 1x3 vertical: 800x1800 (4:9)
+    // Square Polaroid (1 foto): 1200x1200 (1:1)
     const LAYOUTS = [
-      { id: "strip-1x4", name: "4-Cut Strip (1x4)", count: 4, cols: 1, rows: 4, slotW: 520, slotH: 460, gap: 18, padX: 44, padTop: 44, padBottom: 220 },
-      { id: "grid-2x2", name: "2x2 Grid", count: 4, cols: 2, rows: 2, slotW: 480, slotH: 480, gap: 24, padX: 48, padTop: 48, padBottom: 110 },
-      { id: "duo-1x2", name: "2-Photo Strip (1x2)", count: 2, cols: 1, rows: 2, slotW: 540, slotH: 460, gap: 22, padX: 46, padTop: 46, padBottom: 160 }
+      {
+        id: "strip-1x4",
+        name: "Classic 4-Cut Strip (1×4)",
+        count: 4,
+        canvasW: 600,
+        canvasH: 1800,
+        slots: [
+          { x: 48, y: 55, w: 504, h: 375 },
+          { x: 48, y: 455, w: 504, h: 375 },
+          { x: 48, y: 855, w: 504, h: 375 },
+          { x: 48, y: 1255, w: 504, h: 375 }
+        ]
+      },
+      {
+        id: "grid-2x2",
+        name: "Double 4-Cut Grid (2×2)",
+        count: 4,
+        canvasW: 1200,
+        canvasH: 1800,
+        slots: [
+          { x: 64, y: 70, w: 516, h: 740 },
+          { x: 620, y: 70, w: 516, h: 740 },
+          { x: 64, y: 850, w: 516, h: 740 },
+          { x: 620, y: 850, w: 516, h: 740 }
+        ]
+      },
+      {
+        id: "strip-1x3",
+        name: "Wide Strip / 3-Cut (1×3)",
+        count: 3,
+        canvasW: 800,
+        canvasH: 1800,
+        slots: [
+          { x: 64, y: 70, w: 672, h: 470 },
+          { x: 64, y: 575, w: 672, h: 470 },
+          { x: 64, y: 1080, w: 672, h: 470 }
+        ]
+      },
+      {
+        id: "polaroid-1x1",
+        name: "Square Polaroid (1:1)",
+        count: 1,
+        canvasW: 1200,
+        canvasH: 1200,
+        slots: [
+          { x: 100, y: 100, w: 1000, h: 860 }
+        ]
+      }
     ];
 
     const DEFAULT_FRAMES = [
@@ -539,9 +589,9 @@
     ];
 
     function makeSvgFrame(borderColor, label) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="608" height="2198" viewBox="0 0 608 2198">
-        <rect x="16" y="16" width="576" height="2166" rx="28" fill="none" stroke="${borderColor}" stroke-width="20"/>
-        <text x="304" y="2138" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="8" fill="${borderColor}">${label}</text>
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1800" viewBox="0 0 600 1800">
+        <rect x="16" y="16" width="568" height="1768" rx="24" fill="none" stroke="${borderColor}" stroke-width="18"/>
+        <text x="300" y="1730" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="8" fill="${borderColor}">${label}</text>
       </svg>`;
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
@@ -638,7 +688,7 @@
         const card = document.createElement("button");
         card.type = "button";
         card.className = "choice-card" + (layout.id === state.layoutId ? " selected" : "");
-        card.innerHTML = `<div class="choice-title">${layout.name}</div><div class="choice-meta">${layout.count} foto</div>`;
+        card.innerHTML = `<div class="choice-title">${layout.name}</div><div class="choice-meta">${layout.canvasW}×${layout.canvasH} px · ${layout.count} foto</div>`;
         card.addEventListener("click", () => {
           state.layoutId = layout.id;
           if (state.retakeIndex !== null && state.retakeIndex >= layout.count) {
@@ -1087,8 +1137,8 @@
       const frame = getSelectedFrame();
       const canvas = document.getElementById("finalCanvas");
 
-      const width = layout.padX * 2 + layout.cols * layout.slotW + (layout.cols - 1) * layout.gap;
-      const height = layout.padTop + layout.padBottom + layout.rows * layout.slotH + (layout.rows - 1) * layout.gap;
+      const width = layout.canvasW;
+      const height = layout.canvasH;
       canvas.width = width;
       canvas.height = height;
 
@@ -1099,13 +1149,11 @@
       ctx.fillRect(0, 0, width, height);
 
       for (let i = 0; i < layout.count; i++) {
-        const col = i % layout.cols;
-        const row = Math.floor(i / layout.cols);
-        const x = layout.padX + col * (layout.slotW + layout.gap);
-        const y = layout.padTop + row * (layout.slotH + layout.gap);
+        const slot = layout.slots[i];
+        if (!slot) continue;
 
         ctx.fillStyle = "#efe8de";
-        ctx.fillRect(x, y, layout.slotW, layout.slotH);
+        ctx.fillRect(slot.x, slot.y, slot.w, slot.h);
 
         if (state.shots[i]) {
           try {
@@ -1113,14 +1161,14 @@
             const t = state.transforms[i] || { x: 0, y: 0, scale: 1 };
             ctx.save();
             ctx.beginPath();
-            ctx.rect(x, y, layout.slotW, layout.slotH);
+            ctx.rect(slot.x, slot.y, slot.w, slot.h);
             ctx.clip();
 
-            const coverScale = Math.max(layout.slotW / img.width, layout.slotH / img.height) * t.scale;
+            const coverScale = Math.max(slot.w / img.width, slot.h / img.height) * t.scale;
             const drawW = img.width * coverScale;
             const drawH = img.height * coverScale;
-            const drawX = x + layout.slotW / 2 - drawW / 2 + t.x * 2;
-            const drawY = y + layout.slotH / 2 - drawH / 2 + t.y * 2;
+            const drawX = slot.x + slot.w / 2 - drawW / 2 + t.x * 2;
+            const drawY = slot.y + slot.h / 2 - drawH / 2 + t.y * 2;
 
             ctx.drawImage(img, drawX, drawY, drawW, drawH);
             ctx.restore();
@@ -1133,13 +1181,7 @@
       if (frame && frame.dataUrl) {
         try {
           const frameImg = await loadImg(frame.dataUrl);
-          // Menjaga rasio asli frame agar tidak gepeng/tertekan
-          const fitScale = Math.min(width / frameImg.width, height / frameImg.height);
-          const fw = frameImg.width * fitScale;
-          const fh = frameImg.height * fitScale;
-          const fx = (width - fw) / 2;
-          const fy = (height - fh) / 2;
-          ctx.drawImage(frameImg, fx, fy, fw, fh);
+          ctx.drawImage(frameImg, 0, 0, width, height);
         } catch (e) {
           console.error(e);
         }
@@ -1181,7 +1223,7 @@
             files: [file],
             title: "Photobooth"
           });
-          statusEl.textContent = "Berhasil dibuka menu share.";
+          statusEl.textContent = "Menu share terbuka. Pilih Save Image untuk menyimpan ke galeri.";
           return;
         } catch (err) {
           if (err && err.name === "AbortError") {
@@ -1191,12 +1233,11 @@
         }
       }
 
-      // Fallback kalau perangkat/browser belum mendukung share file langsung
       const link = document.createElement("a");
       link.download = filename;
       link.href = canvas.toDataURL("image/png");
       link.click();
-      statusEl.textContent = "Share langsung tidak didukung di browser ini; file PNG diunduh agar bisa dibagikan dari galeri/file.";
+      statusEl.textContent = "Share langsung tidak didukung di browser ini; mencoba mengunduh PNG.";
     });
 
     renderLayouts();
