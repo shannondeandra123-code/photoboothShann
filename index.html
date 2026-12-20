@@ -16,6 +16,7 @@
       --accent: #231f1c;
       --accent-ink: #fffdf9;
       --border: rgba(35, 31, 28, 0.14);
+      --danger: #b42318;
       --radius: 16px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -87,8 +88,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: 0 6px 24px rgba(35, 31, 28, 0.04);
+      padding: 18px;
     }
 
     .panel.active {
@@ -96,38 +96,25 @@
     }
 
     h2 {
-      margin: 0 0 8px;
-      font-size: 1.2rem;
+      margin: 0 0 6px;
+      font-size: 1.15rem;
     }
 
-    p.sub {
-      margin: 0 0 16px;
+    .sub {
+      margin: 0 0 14px;
       color: var(--muted);
-      font-size: 0.94rem;
-      line-height: 1.45;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      align-items: start;
+      font-size: 0.92rem;
     }
 
     .btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.92rem;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
     }
 
     .btn.primary {
@@ -136,110 +123,155 @@
       border-color: var(--accent);
     }
 
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    .btn.danger {
+      color: var(--danger);
+      border-color: rgba(180, 35, 24, 0.3);
+      background: rgba(180, 35, 24, 0.05);
     }
 
-    .btn-row {
+    .btn.small {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 8px;
+      align-items: center;
     }
 
-    .layout-options {
+    .layout-grid, .frame-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .layout-card {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 12px;
-      padding: 12px 10px;
-      text-align: center;
-      cursor: pointer;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    .layout-card.selected {
-      border-color: var(--accent);
-      background: var(--surface-2);
-    }
-
-    .dropzone {
-      border: 1.5px dashed rgba(35, 31, 28, 0.28);
-      background: var(--bg);
-      border-radius: 14px;
-      padding: 18px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .dropzone.dragover {
-      background: var(--surface-2);
-      border-color: var(--accent);
-    }
-
-    .control-group {
-      margin-top: 12px;
-    }
-
-    .control-group label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    input[type="range"] {
-      width: 100%;
-    }
-
-    input[type="text"], select {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.92rem;
-    }
-
-    .camera-stage {
+    .choice-card {
       position: relative;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--surface-2);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .choice-card.selected {
+      border-color: var(--accent);
+      outline: 2px solid var(--accent);
+      background: var(--surface);
+    }
+
+    .choice-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      padding-right: 22px;
+      word-break: break-word;
+    }
+
+    .choice-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .frame-thumb {
       width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #171412;
-      border-radius: 14px;
-      overflow: hidden;
+      height: 84px;
+      object-fit: contain;
+      background: repeating-conic-gradient(#e4ddd3 0% 25%, #f7f3ed 0% 50%) 50% / 14px 14px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .del-frame-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    video#camVideo {
+    .upload-box {
+      border: 1px dashed rgba(35, 31, 28, 0.3);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--surface-2);
+      margin-bottom: 16px;
+    }
+
+    .upload-box input[type="text"] {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      max-width: 260px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.88rem;
     }
 
-    video#camVideo.mirrored {
-      transform: scaleX(-1);
+    .capture-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
     }
 
-    .cam-frame-overlay {
+    @media (max-width: 780px) {
+      .capture-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stage-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #141210;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    video, .frame-overlay {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+    }
+
+    video {
+      object-fit: cover;
+    }
+
+    video.mirrored {
+      transform: scaleX(-1);
+    }
+
+    .frame-overlay {
       object-fit: contain;
       pointer-events: none;
+      display: none;
+      opacity: 0.72;
+    }
+
+    .frame-overlay.show {
+      display: block;
     }
 
     .countdown-badge {
@@ -248,10 +280,10 @@
       display: none;
       align-items: center;
       justify-content: center;
-      background: rgba(0, 0, 0, 0.28);
-      color: #fff;
-      font-size: clamp(3.5rem, 12vw, 6rem);
+      font-size: 4rem;
       font-weight: 800;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.28);
       pointer-events: none;
     }
 
@@ -259,166 +291,117 @@
       display: flex;
     }
 
-    .flash-overlay {
-      position: absolute;
-      inset: 0;
-      background: #fff;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 160ms ease;
-    }
-
-    .flash-overlay.active {
-      opacity: 0.92;
-    }
-
-    .cam-fallback {
-      display: none;
-      position: relative;
-      z-index: 2;
-      max-width: 440px;
-      margin: 14px;
-      padding: 18px;
-      border-radius: 14px;
-      background: var(--surface);
-      color: var(--ink);
-      text-align: center;
-    }
-
-    .cam-fallback.show {
-      display: block;
-    }
-
-    .err-code {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .thumbs {
+    .shots-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-    }
-
-    .thumb-slot {
-      aspect-ratio: 4 / 3;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      position: relative;
-    }
-
-    .thumb-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .strip-preview-wrap {
-      display: flex;
-      justify-content: center;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      min-height: 320px;
-    }
-
-    .strip-box {
-      position: relative;
-      background: #ffffff;
-      box-shadow: 0 10px 28px rgba(35, 31, 28, 0.12);
-      overflow: hidden;
-      user-select: none;
-    }
-
-    .photo-slot-interactive {
-      position: absolute;
-      overflow: hidden;
-      cursor: grab;
-      touch-action: none;
-      border: 2px solid transparent;
-    }
-
-    .photo-slot-interactive:active {
-      cursor: grabbing;
-    }
-
-    .photo-slot-interactive.selected {
-      border-color: #2563eb;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
-    }
-
-    .photo-slot-interactive img {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      max-width: none;
-      pointer-events: none;
-      transform-origin: center center;
-    }
-
-    .strip-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 8px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: #3a342f;
-      pointer-events: none;
-      padding: 0 8px;
-    }
-
-    .strip-frame-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      pointer-events: none;
-    }
-
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
       margin-bottom: 12px;
     }
 
-    .chip {
+    .shot-card {
       border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
+      border-radius: 10px;
+      padding: 8px;
+      background: var(--surface-2);
     }
 
-    .chip.active {
-      background: var(--accent);
-      color: var(--accent-ink);
+    .shot-card.retaking {
       border-color: var(--accent);
+      outline: 2px solid var(--accent);
+    }
+
+    .shot-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #e5ded3;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .shot-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .shot-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .retake-banner {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #fff4d6;
+      border: 1px solid rgba(154, 103, 0, 0.3);
+      font-size: 0.85rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .retake-banner.show {
+      display: flex;
+    }
+
+    .adjust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .adjust-slot {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      background: var(--surface-2);
+    }
+
+    .adjust-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #141210;
+      touch-action: none;
+      cursor: grab;
+      margin-bottom: 8px;
+    }
+
+    .adjust-viewport img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      max-width: none;
+      transform-origin: center center;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .preview-canvas-wrap {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    canvas#finalCanvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
     }
 
     .status-note {
-      margin-top: 10px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      min-height: 1.2em;
+      margin-top: 8px;
     }
   </style>
 </head>
@@ -430,133 +413,90 @@
         <button class="step-btn active" data-step="1">1. Start</button>
         <button class="step-btn" data-step="2">2. Frame & Layout</button>
         <button class="step-btn" data-step="3">3. Capture</button>
-        <button class="step-btn" data-step="4">4. Adjust & Save</button>
+        <button class="step-btn" data-step="4">4. Result</button>
       </nav>
     </header>
 
     <!-- STEP 1 -->
     <section class="panel active" id="step-1">
       <h2>Welcome to Photobooth</h2>
-      <p class="sub">Pick a strip layout, upload a custom PNG frame with transparent photo cut-outs, snap photos with a countdown, and drag or zoom each shot before saving.</p>
-      <div class="btn-row">
-        <button class="btn primary" id="toStep2Btn">Customize Frame & Layout</button>
-        <button class="btn" id="quickCaptureBtn">Go to Camera</button>
-      </div>
+      <p class="sub">Pilih layout, simpan frame custom-mu, ambil foto tanpa terhalang frame, dan retake foto yang kurang pas.</p>
+      <button class="btn primary" id="goStep2Btn">Mulai Pilih Frame & Layout</button>
     </section>
 
     <!-- STEP 2 -->
     <section class="panel" id="step-2">
-      <h2>Frame & Layout</h2>
-      <p class="sub">Choose your layout and upload your custom PNG/SVG frame (with transparent cut-outs where photos appear).</p>
-      <div class="grid-2">
-        <div>
-          <div class="layout-options" id="layoutOptions">
-            <button type="button" class="layout-card selected" data-layout="strip4">4-Cut Strip (1×4)</button>
-            <button type="button" class="layout-card" data-layout="grid4">4-Cut Grid (2×2)</button>
-            <button type="button" class="layout-card" data-layout="portrait1">Single Portrait</button>
-          </div>
+      <h2>2. Frame & Layout</h2>
+      <p class="sub">Pilih layout dan frame. Frame custom yang kamu upload akan tersimpan otomatis di browser ini.</p>
 
-          <div class="dropzone" id="frameDropzone">
-            <strong>Upload Custom Frame (PNG / SVG)</strong>
-            <div class="status-note">Tap to choose a file or drag and drop here</div>
-            <input type="file" id="frameFileInput" accept="image/png,image/svg+xml,image/webp" hidden />
-          </div>
+      <div class="layout-grid" id="layoutGrid"></div>
 
-          <div class="btn-row">
-            <button type="button" class="btn" id="clearFrameBtn">Remove Custom Frame</button>
-          </div>
-
-          <div class="control-group">
-            <label for="frameScaleRange">Frame Scale <span id="frameScaleVal">100%</span></label>
-            <input type="range" id="frameScaleRange" min="60" max="140" value="100" />
-          </div>
-
-          <div class="control-group">
-            <label for="frameOpacityRange">Frame Opacity <span id="frameOpacityVal">100%</span></label>
-            <input type="range" id="frameOpacityRange" min="15" max="100" value="100" />
-          </div>
-
-          <div class="control-group">
-            <label for="frameOffsetXRange">Frame Horizontal Offset <span id="frameOffsetXVal">0px</span></label>
-            <input type="range" id="frameOffsetXRange" min="-120" max="120" value="0" />
-          </div>
-
-          <div class="control-group">
-            <label for="frameOffsetYRange">Frame Vertical Offset <span id="frameOffsetYVal">0px</span></label>
-            <input type="range" id="frameOffsetYRange" min="-120" max="120" value="0" />
-          </div>
+      <div class="upload-box">
+        <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 8px;">Simpan Frame Custom Baru</div>
+        <div class="row" style="margin-bottom: 8px;">
+          <input type="text" id="customFrameName" placeholder="Nama frame (opsional, mis. Cute Ribbon)" />
+          <input type="file" id="customFrameInput" accept="image/*" multiple />
         </div>
+        <div class="choice-meta">Tips: Gunakan gambar PNG berlatar transparan agar area foto tetap terlihat jelas di hasil akhir.</div>
+      </div>
 
-        <div>
-          <strong>Frame Preview</strong>
-          <p class="sub">Check how your layout slots line up with your uploaded frame.</p>
-          <div class="strip-preview-wrap">
-            <div class="strip-box" id="layoutPreviewBox" style="width: 220px; height: 420px;"></div>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="btn primary" id="toStep3Btn">Next: Camera Capture</button>
-          </div>
-        </div>
+      <div class="frame-grid" id="frameGrid"></div>
+
+      <div class="row">
+        <button class="btn" id="backStep1Btn">Kembali</button>
+        <button class="btn primary" id="goStep3Btn">Lanjut ke Kamera</button>
       </div>
     </section>
 
     <!-- STEP 3 -->
     <section class="panel" id="step-3">
-      <h2>Camera Capture</h2>
-      <p class="sub" id="shotProgressText">Ready to take 4 photos.</p>
-      <div class="grid-2">
+      <h2>3. Camera Capture</h2>
+      <p class="sub" id="captureSub">Captured 0 of 4 photos.</p>
+
+      <div class="capture-wrap">
         <div>
-          <div class="camera-stage" id="cameraStage">
-            <video id="camVideo" class="mirrored" autoplay playsinline webkit-playsinline muted></video>
-            <img id="camFrameOverlay" class="cam-frame-overlay" alt="" style="display:none;" />
+          <div class="stage-box">
+            <video id="video" playsinline autoplay muted class="mirrored"></video>
+            <img id="frameOverlay" class="frame-overlay" alt="Frame overlay" />
             <div class="countdown-badge" id="countdownBadge">3</div>
-            <div class="flash-overlay" id="flashOverlay"></div>
-
-            <div class="cam-fallback" id="camFallback">
-              <div class="err-code" id="camErrBadge">CAMERA</div>
-              <h3 id="camErrTitle" style="margin:0 0 6px;">Camera Unavailable</h3>
-              <p id="camErrDesc" style="margin:0 0 10px; font-size:0.88rem; color:var(--muted);"></p>
-              <p id="camErrFix" style="margin:0 0 14px; font-size:0.84rem;"></p>
-              <div class="btn-row" style="justify-content:center;">
-                <button type="button" class="btn primary" id="retryCamBtn">Retry Camera</button>
-                <button type="button" class="btn" id="uploadPhotosFallbackBtn">Upload Photos</button>
-                <a class="btn" id="openFullPageLink" target="_blank" rel="noopener noreferrer" style="display:none;">Open Full Page ↗</a>
-                <button type="button" class="btn" id="copyLinkBtn" style="display:none;">Copy Link</button>
-              </div>
-            </div>
           </div>
 
-          <input type="file" id="photoUploadInput" accept="image/*" multiple hidden />
-
-          <div class="filter-row" style="margin-top:12px;" id="filterChips">
-            <button type="button" class="chip active" data-filter="none">Natural</button>
-            <button type="button" class="chip" data-filter="grayscale(100%)">B&amp;W</button>
-            <button type="button" class="chip" data-filter="sepia(35%) contrast(1.05)">Warm</button>
-            <button type="button" class="chip" data-filter="saturate(1.2) hue-rotate(12deg)">Cool</button>
-            <button type="button" class="chip" data-filter="sepia(55%) contrast(0.95)">Vintage</button>
+          <div class="retake-banner" id="retakeBanner">
+            <span id="retakeBannerText">Mode Retake aktif untuk Foto #1</span>
+            <button class="btn small" id="cancelRetakeBtn">Batal Retake</button>
           </div>
 
-          <div class="btn-row">
-            <button type="button" class="btn primary" id="startSequenceBtn">Start Countdown</button>
-            <button type="button" class="btn" id="snapOneBtn">Snap 1 Photo</button>
-            <button type="button" class="btn" id="switchCamBtn">Switch Camera</button>
-            <button type="button" class="btn" id="mirrorToggleBtn">Mirror: On</button>
-            <select id="delaySelect" style="width:auto;">
-              <option value="3" selected>3s timer</option>
-              <option value="5">5s timer</option>
-              <option value="10">10s timer</option>
-            </select>
+          <div class="row" style="margin-top: 12px;">
+            <button class="btn primary" id="startCountdownBtn">Start Countdown</button>
+            <button class="btn" id="snapOneBtn">Snap 1 Photo</button>
+            <button class="btn" id="toggleFrameOverlayBtn">Frame Preview: Off</button>
           </div>
-          <div class="status-note" id="captureStatus"></div>
+
+          <div class="row" style="margin-top: 8px;">
+            <button class="btn small" id="switchCamBtn">Switch Camera</button>
+            <button class="btn small" id="mirrorBtn">Mirror: On</button>
+            <button class="btn small" id="timerCycleBtn">3s timer</button>
+          </div>
+
+          <div class="row" style="margin-top: 8px;">
+            <button class="btn small" data-filter="none">Natural</button>
+            <button class="btn small" data-filter="sepia(0.35) contrast(1.05)">Vintage</button>
+            <button class="btn small" data-filter="saturate(1.3) brightness(1.05)">Warm</button>
+            <button class="btn small" data-filter="hue-rotate(15deg) contrast(1.08)">Cool</button>
+          </div>
+
+          <div class="status-note" id="camStatus">Menyiapkan kamera...</div>
         </div>
 
         <div>
-          <strong>Captured Shots</strong>
-          <p class="sub">Photos fill each slot automatically. You can drag and zoom each one in the next step.</p>
-          <div class="thumbs" id="thumbsGrid"></div>
-          <div class="btn-row">
-            <button type="button" class="btn" id="retakeAllBtn">Clear Shots</button>
-            <button type="button" class="btn primary" id="toStep4Btn">Adjust &amp; Save Strip</button>
+          <div style="font-weight: 700; margin-bottom: 4px;">Captured Shots</div>
+          <div class="sub" style="margin-bottom: 10px;">Tap <strong>Retake</strong> di foto tertentu untuk mengulang foto itu saja.</div>
+
+          <div class="shots-grid" id="shotsGrid"></div>
+
+          <div class="row">
+            <button class="btn danger small" id="clearShotsBtn">Clear All Shots</button>
+            <button class="btn primary" id="goAdjustBtn">Adjust & Finish</button>
           </div>
         </div>
       </div>
@@ -564,903 +504,652 @@
 
     <!-- STEP 4 -->
     <section class="panel" id="step-4">
-      <h2>Adjust &amp; Save</h2>
-      <p class="sub">Tap a photo on the strip to select it, then drag or zoom to position it inside your custom frame.</p>
-      <div class="grid-2">
-        <div>
-          <div class="strip-preview-wrap">
-            <div class="strip-box" id="finalStripBox"></div>
-          </div>
-        </div>
+      <h2>4. Adjust & Result</h2>
+      <p class="sub">Geser atau zoom tiap foto bila perlu, lalu download hasil akhirnya.</p>
 
-        <div>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-            <strong id="editingBadge">Editing Photo 1</strong>
-            <button type="button" class="btn" id="peekFrameBtn" style="padding:6px 10px; font-size:0.8rem;">Peek Frame: Off</button>
-          </div>
+      <div class="adjust-grid" id="adjustGrid"></div>
 
-          <div class="btn-row" id="photoSelectButtons" style="margin-top:8px;"></div>
+      <div class="preview-canvas-wrap">
+        <canvas id="finalCanvas" width="900" height="1200"></canvas>
+      </div>
 
-          <div class="control-group">
-            <label for="photoZoomRange">Photo Zoom <span id="photoZoomVal">100%</span></label>
-            <input type="range" id="photoZoomRange" min="100" max="300" value="100" />
-          </div>
-
-          <div class="btn-row">
-            <button type="button" class="btn" id="resetPhotoBtn">Reset Photo</button>
-            <button type="button" class="btn" id="resetAllPhotosBtn">Reset All</button>
-          </div>
-
-          <div class="control-group">
-            <label for="captionInput">Caption / Date Stamp</label>
-            <input type="text" id="captionInput" placeholder="Optional caption or date..." maxlength="60" />
-          </div>
-
-          <div class="btn-row" style="margin-top:18px;">
-            <button type="button" class="btn primary" id="downloadPngBtn">Download PNG</button>
-            <button type="button" class="btn" id="shareStripBtn" style="display:none;">Save / Share</button>
-            <button type="button" class="btn" id="backToCamBtn">Back to Camera</button>
-          </div>
-          <div class="status-note" id="exportStatus"></div>
-        </div>
+      <div class="row">
+        <button class="btn" id="backStep3Btn">Kembali ke Kamera</button>
+        <button class="btn" id="renderBtn">Refresh Preview</button>
+        <button class="btn primary" id="downloadBtn">Download PNG</button>
       </div>
     </section>
   </div>
 
   <script>
-    const LAYOUTS = {
-      strip4: {
-        name: "4-Cut Strip (1×4)",
-        width: 600,
-        height: 1800,
-        previewW: 180,
-        previewH: 540,
-        slots: [
-          { x: 0.08, y: 0.04, w: 0.84, h: 0.20 },
-          { x: 0.08, y: 0.26, w: 0.84, h: 0.20 },
-          { x: 0.08, y: 0.48, w: 0.84, h: 0.20 },
-          { x: 0.08, y: 0.70, w: 0.84, h: 0.20 }
-        ]
-      },
-      grid4: {
-        name: "4-Cut Grid (2×2)",
-        width: 1200,
-        height: 1800,
-        previewW: 260,
-        previewH: 390,
-        slots: [
-          { x: 0.06, y: 0.06, w: 0.42, h: 0.38 },
-          { x: 0.52, y: 0.06, w: 0.42, h: 0.38 },
-          { x: 0.06, y: 0.48, w: 0.42, h: 0.38 },
-          { x: 0.52, y: 0.48, w: 0.42, h: 0.38 }
-        ]
-      },
-      portrait1: {
-        name: "Single Portrait",
-        width: 1200,
-        height: 1600,
-        previewW: 255,
-        previewH: 340,
-        slots: [
-          { x: 0.08, y: 0.07, w: 0.84, h: 0.78 }
-        ]
+    const STORAGE_KEY = "photoboothShann_customFrames_v1";
+
+    const LAYOUTS = [
+      { id: "strip-1x4", name: "4-Cut Strip (1x4)", count: 4, cols: 1, rows: 4, slotW: 680, slotH: 250, gap: 22, pad: 42 },
+      { id: "grid-2x2", name: "2x2 Grid", count: 4, cols: 2, rows: 2, slotW: 390, slotH: 390, gap: 24, pad: 44 },
+      { id: "duo-1x2", name: "2-Photo Strip (1x2)", count: 2, cols: 1, rows: 2, slotW: 660, slotH: 470, gap: 28, pad: 46 }
+    ];
+
+    const DEFAULT_FRAMES = [
+      { id: "none", name: "Polos / Tanpa Frame", dataUrl: "", isDefault: true },
+      { id: "classic-dark", name: "Classic Ink Border", dataUrl: makeSvgFrame("#231f1c", "PHOTOBOOTH"), isDefault: true },
+      { id: "soft-cream", name: "Warm Cream Border", dataUrl: makeSvgFrame("#d9cbb8", "MEMORIES"), isDefault: true }
+    ];
+
+    function makeSvgFrame(borderColor, label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+        <rect x="18" y="18" width="864" height="1164" rx="28" fill="none" stroke="${borderColor}" stroke-width="24"/>
+        <text x="450" y="1152" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="8" fill="${borderColor}">${label}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function loadSavedCustomFrames() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
       }
-    };
+    }
+
+    function persistCustomFrames(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        alert("Penyimpanan browser penuh. Coba hapus frame custom lama atau gunakan ukuran gambar lebih kecil.");
+      }
+    }
 
     const state = {
       step: 1,
-      layoutKey: "strip4",
-      frameUrl: null,
-      frameImg: null,
-      frameScale: 100,
-      frameOpacity: 100,
-      frameOffsetX: 0,
-      frameOffsetY: 0,
-      filter: "none",
-      mirrored: true,
+      layoutId: "strip-1x4",
+      customFrames: loadSavedCustomFrames(),
+      frameId: "none",
       facingMode: "user",
-      devices: [],
-      deviceIndex: 0,
-      stream: null,
-      shots: [], // { dataUrl, img, zoom, panX, panY }
-      selectedSlot: 0,
-      peekFrame: false,
-      caption: "",
-      busy: false,
-      audioCtx: null
+      mirrored: true,
+      timerSec: 3,
+      filter: "none",
+      showFrameOverlay: false, // Default Off agar tidak menghalangi kamera saat foto
+      retakeIndex: null,
+      shots: [null, null, null, null],
+      transforms: [
+        { x: 0, y: 0, scale: 1 },
+        { x: 0, y: 0, scale: 1 },
+        { x: 0, y: 0, scale: 1 },
+        { x: 0, y: 0, scale: 1 }
+      ],
+      busy: false
     };
 
-    const stepBtns = document.querySelectorAll(".step-btn");
-    const panels = document.querySelectorAll(".panel");
-    const camVideo = document.getElementById("camVideo");
-    const camFrameOverlay = document.getElementById("camFrameOverlay");
-    const camFallback = document.getElementById("camFallback");
-    const countdownBadge = document.getElementById("countdownBadge");
-    const flashOverlay = document.getElementById("flashOverlay");
-    const captureStatus = document.getElementById("captureStatus");
-    const shotProgressText = document.getElementById("shotProgressText");
-    const thumbsGrid = document.getElementById("thumbsGrid");
-    const finalStripBox = document.getElementById("finalStripBox");
-    const layoutPreviewBox = document.getElementById("layoutPreviewBox");
-
-    function unlockAudio() {
-      try {
-        if (!state.audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (Ctx) state.audioCtx = new Ctx();
-        }
-        if (state.audioCtx && state.audioCtx.state === "suspended") {
-          state.audioCtx.resume();
-        }
-      } catch (_) {}
+    function getAllFrames() {
+      return [...DEFAULT_FRAMES, ...state.customFrames];
     }
 
-    function playBeep(freq = 880, duration = 0.09) {
-      try {
-        if (!state.audioCtx) return;
-        const osc = state.audioCtx.createOscillator();
-        const gain = state.audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = freq;
-        gain.gain.value = 0.08;
-        osc.connect(gain);
-        gain.connect(state.audioCtx.destination);
-        osc.start();
-        osc.stop(state.audioCtx.currentTime + duration);
-      } catch (_) {}
+    function getSelectedLayout() {
+      return LAYOUTS.find((l) => l.id === state.layoutId) || LAYOUTS[0];
+    }
+
+    function getSelectedFrame() {
+      return getAllFrames().find((f) => f.id === state.frameId) || DEFAULT_FRAMES[0];
     }
 
     function setStep(num) {
       state.step = num;
-      stepBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.step) === num));
-      panels.forEach(p => p.classList.toggle("active", p.id === `step-${num}`));
+      document.querySelectorAll(".step-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.step) === num);
+      });
+      document.querySelectorAll(".panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `step-${num}`);
+      });
 
       if (num === 2) {
-        renderLayoutPreview();
+        renderLayouts();
+        renderFrames();
       } else if (num === 3) {
-        updateShotProgress();
-        renderThumbs();
-        syncFrameOverlay();
+        syncOverlay();
+        renderShots();
         startCamera();
+      } else if (num === 4) {
+        stopCamera();
+        renderAdjustGrid();
+        renderFinalCanvas();
       } else {
         stopCamera();
       }
+    }
 
-      if (num === 4) {
-        renderFinalStrip();
-        renderPhotoControls();
+    document.querySelectorAll(".step-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setStep(Number(btn.dataset.step)));
+    });
+    document.getElementById("goStep2Btn").addEventListener("click", () => setStep(2));
+    document.getElementById("backStep1Btn").addEventListener("click", () => setStep(1));
+    document.getElementById("goStep3Btn").addEventListener("click", () => setStep(3));
+    document.getElementById("goAdjustBtn").addEventListener("click", () => setStep(4));
+    document.getElementById("backStep3Btn").addEventListener("click", () => setStep(3));
+
+    function renderLayouts() {
+      const grid = document.getElementById("layoutGrid");
+      grid.innerHTML = "";
+      LAYOUTS.forEach((layout) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "choice-card" + (layout.id === state.layoutId ? " selected" : "");
+        card.innerHTML = `<div class="choice-title">${layout.name}</div><div class="choice-meta">${layout.count} foto</div>`;
+        card.addEventListener("click", () => {
+          state.layoutId = layout.id;
+          if (state.retakeIndex !== null && state.retakeIndex >= layout.count) {
+            state.retakeIndex = null;
+          }
+          renderLayouts();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function renderFrames() {
+      const grid = document.getElementById("frameGrid");
+      grid.innerHTML = "";
+      getAllFrames().forEach((frame) => {
+        const card = document.createElement("div");
+        card.className = "choice-card" + (frame.id === state.frameId ? " selected" : "");
+
+        const thumbHtml = frame.dataUrl
+          ? `<img class="frame-thumb" src="${frame.dataUrl}" alt="${escapeHtml(frame.name)}" />`
+          : `<div class="frame-thumb" style="display:flex;align-items:center;justify-content:center;color:#6e655e;font-size:0.8rem;">Tanpa Frame</div>`;
+
+        const delBtnHtml = frame.isDefault
+          ? ""
+          : `<button type="button" class="del-frame-btn" title="Hapus frame" aria-label="Hapus frame">&times;</button>`;
+
+        card.innerHTML = `
+          ${delBtnHtml}
+          ${thumbHtml}
+          <div class="choice-title">${escapeHtml(frame.name)}</div>
+          <div class="choice-meta">${frame.isDefault ? "Bawaan" : "Tersimpan"}</div>
+        `;
+
+        card.addEventListener("click", () => {
+          state.frameId = frame.id;
+          renderFrames();
+          syncOverlay();
+        });
+
+        const delBtn = card.querySelector(".del-frame-btn");
+        if (delBtn) {
+          delBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            state.customFrames = state.customFrames.filter((f) => f.id !== frame.id);
+            persistCustomFrames(state.customFrames);
+            if (state.frameId === frame.id) {
+              state.frameId = "none";
+            }
+            renderFrames();
+            syncOverlay();
+          });
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function readImageAsCompressedDataUrl(file, maxDim = 1200) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            const c = document.createElement("canvas");
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const hasAlpha = file.type === "image/png" || file.type === "image/webp" || file.type === "image/gif";
+            resolve(hasAlpha ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.85));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("customFrameInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      const nameInput = document.getElementById("customFrameName");
+      const baseCustomName = nameInput.value.trim();
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        try {
+          const dataUrl = await readImageAsCompressedDataUrl(file);
+          const cleanFileName = file.name.replace(/\.[^/.]+$/, "");
+          const finalName = baseCustomName
+            ? (files.length > 1 ? `${baseCustomName} ${i + 1}` : baseCustomName)
+            : (cleanFileName || `Custom Frame ${state.customFrames.length + 1}`);
+
+          const newFrame = {
+            id: "custom-" + Date.now() + "-" + i,
+            name: finalName,
+            dataUrl,
+            isDefault: false
+          };
+          state.customFrames.push(newFrame);
+          state.frameId = newFrame.id;
+        } catch (err) {
+          console.error(err);
+        }
       }
-    }
 
-    stepBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        unlockAudio();
-        setStep(Number(btn.dataset.step));
-      });
+      persistCustomFrames(state.customFrames);
+      nameInput.value = "";
+      e.target.value = "";
+      renderFrames();
+      syncOverlay();
     });
 
-    document.getElementById("toStep2Btn").addEventListener("click", () => setStep(2));
-    document.getElementById("quickCaptureBtn").addEventListener("click", () => { unlockAudio(); setStep(3); });
-    document.getElementById("toStep3Btn").addEventListener("click", () => { unlockAudio(); setStep(3); });
-    document.getElementById("toStep4Btn").addEventListener("click", () => setStep(4));
-    document.getElementById("backToCamBtn").addEventListener("click", () => setStep(3));
+    // Kamera & Overlay
+    let stream = null;
+    const videoEl = document.getElementById("video");
+    const overlayEl = document.getElementById("frameOverlay");
+    const camStatusEl = document.getElementById("camStatus");
 
-    // Layout selection
-    document.querySelectorAll(".layout-card").forEach(card => {
-      card.addEventListener("click", () => {
-        document.querySelectorAll(".layout-card").forEach(c => c.classList.remove("selected"));
-        card.classList.add("selected");
-        state.layoutKey = card.dataset.layout;
-        state.selectedSlot = 0;
-        renderLayoutPreview();
-        updateShotProgress();
-        renderThumbs();
-      });
-    });
-
-    function getFrameTransformCss() {
-      const s = state.frameScale / 100;
-      return `translate(${state.frameOffsetX}px, ${state.frameOffsetY}px) scale(${s})`;
-    }
-
-    function syncFrameOverlay() {
-      if (state.frameUrl) {
-        camFrameOverlay.src = state.frameUrl;
-        camFrameOverlay.style.display = "block";
-        camFrameOverlay.style.opacity = String(state.frameOpacity / 100);
-        camFrameOverlay.style.transform = getFrameTransformCss();
+    function syncOverlay() {
+      const frame = getSelectedFrame();
+      if (frame && frame.dataUrl) {
+        overlayEl.src = frame.dataUrl;
+        overlayEl.classList.toggle("show", state.showFrameOverlay);
       } else {
-        camFrameOverlay.style.display = "none";
+        overlayEl.removeAttribute("src");
+        overlayEl.classList.remove("show");
+      }
+      const btn = document.getElementById("toggleFrameOverlayBtn");
+      if (btn) {
+        btn.textContent = `Frame Preview: ${state.showFrameOverlay ? "On" : "Off"}`;
       }
     }
 
-    function renderLayoutPreview() {
-      const layout = LAYOUTS[state.layoutKey];
-      layoutPreviewBox.style.width = `${layout.previewW}px`;
-      layoutPreviewBox.style.height = `${layout.previewH}px`;
-      layoutPreviewBox.innerHTML = "";
-
-      layout.slots.forEach((slot, idx) => {
-        const div = document.createElement("div");
-        div.style.position = "absolute";
-        div.style.left = `${slot.x * 100}%`;
-        div.style.top = `${slot.y * 100}%`;
-        div.style.width = `${slot.w * 100}%`;
-        div.style.height = `${slot.h * 100}%`;
-        div.style.border = "1.5px dashed rgba(35, 31, 28, 0.35)";
-        div.style.background = "rgba(35, 31, 28, 0.04)";
-        div.style.display = "flex";
-        div.style.alignItems = "center";
-        div.style.justifyContent = "center";
-        div.style.fontSize = "0.75rem";
-        div.style.color = "#6e655e";
-        div.textContent = `Photo ${idx + 1}`;
-        layoutPreviewBox.appendChild(div);
-      });
-
-      if (state.frameUrl) {
-        const img = document.createElement("img");
-        img.src = state.frameUrl;
-        img.className = "strip-frame-img";
-        img.style.opacity = String(state.frameOpacity / 100);
-        img.style.transform = getFrameTransformCss();
-        layoutPreviewBox.appendChild(img);
-      }
-    }
-
-    // Frame upload
-    const frameDropzone = document.getElementById("frameDropzone");
-    const frameFileInput = document.getElementById("frameFileInput");
-
-    frameDropzone.addEventListener("click", () => frameFileInput.click());
-    frameDropzone.addEventListener("dragover", e => {
-      e.preventDefault();
-      frameDropzone.classList.add("dragover");
+    document.getElementById("toggleFrameOverlayBtn").addEventListener("click", () => {
+      state.showFrameOverlay = !state.showFrameOverlay;
+      syncOverlay();
     });
-    frameDropzone.addEventListener("dragleave", () => frameDropzone.classList.remove("dragover"));
-    frameDropzone.addEventListener("drop", e => {
-      e.preventDefault();
-      frameDropzone.classList.remove("dragover");
-      const file = e.dataTransfer?.files?.[0];
-      if (file) handleFrameFile(file);
-    });
-    frameFileInput.addEventListener("change", e => {
-      const file = e.target.files?.[0];
-      if (file) handleFrameFile(file);
-    });
-
-    function handleFrameFile(file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const url = reader.result;
-        const img = new Image();
-        img.onload = () => {
-          state.frameUrl = url;
-          state.frameImg = img;
-          renderLayoutPreview();
-          syncFrameOverlay();
-          if (state.step === 4) renderFinalStrip();
-        };
-        img.src = url;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    document.getElementById("clearFrameBtn").addEventListener("click", () => {
-      state.frameUrl = null;
-      state.frameImg = null;
-      frameFileInput.value = "";
-      renderLayoutPreview();
-      syncFrameOverlay();
-      if (state.step === 4) renderFinalStrip();
-    });
-
-    function bindRange(id, valId, suffix, onChange) {
-      const el = document.getElementById(id);
-      const valEl = document.getElementById(valId);
-      el.addEventListener("input", () => {
-        valEl.textContent = `${el.value}${suffix}`;
-        onChange(Number(el.value));
-        renderLayoutPreview();
-        syncFrameOverlay();
-        if (state.step === 4) renderFinalStrip();
-      });
-    }
-
-    bindRange("frameScaleRange", "frameScaleVal", "%", v => (state.frameScale = v));
-    bindRange("frameOpacityRange", "frameOpacityVal", "%", v => (state.frameOpacity = v));
-    bindRange("frameOffsetXRange", "frameOffsetXVal", "px", v => (state.frameOffsetX = v));
-    bindRange("frameOffsetYRange", "frameOffsetYVal", "px", v => (state.frameOffsetY = v));
-
-    // Camera handling
-    function diagnoseCameraError(err) {
-      const isEmbedded = window.self !== window.top;
-      const isSecure = window.isSecureContext;
-      const name = err?.name || "Error";
-
-      if (isEmbedded && name === "NotAllowedError") {
-        return {
-          badge: "IFRAME • NotAllowedError",
-          title: "Blocked Inside Embedded Page",
-          desc: "This photobooth is running inside an embedded frame (such as Google Sites), which blocks camera pop-ups even when you tap Allow.",
-          fix: "Open this page on its own direct link in Safari or Chrome instead of inside an embedded box, then allow camera access."
-        };
-      }
-      if (!isSecure) {
-        return {
-          badge: `INSECURE • ${name}`,
-          title: "HTTPS or Localhost Required",
-          desc: "Browsers block camera access on non-secure addresses (like plain http:// or file://).",
-          fix: "Open the page over an https:// link (such as GitHub Pages) or localhost."
-        };
-      }
-      if (name === "NotAllowedError" || name === "PermissionDeniedError") {
-        return {
-          badge: name,
-          title: "Camera Permission Denied",
-          desc: "Camera access was blocked in the browser or device settings.",
-          fix: "Allow Camera in your browser site settings and device camera settings, then tap Retry Camera."
-        };
-      }
-      if (name === "NotFoundError" || name === "DevicesNotFoundError") {
-        return {
-          badge: name,
-          title: "No Camera Found",
-          desc: "No camera device was detected on this device.",
-          fix: "Check that a camera is connected or tap Upload Photos to pick pictures from your device."
-        };
-      }
-      if (name === "NotReadableError" || name === "TrackStartError") {
-        return {
-          badge: name,
-          title: "Camera In Use",
-          desc: "Another app or browser tab may currently be using the camera.",
-          fix: "Close other apps or tabs using the camera and tap Retry Camera."
-        };
-      }
-      return {
-        badge: name,
-        title: "Camera Unavailable",
-        desc: err?.message || "Could not start the camera stream.",
-        fix: "Tap Retry Camera or use Upload Photos to add pictures from your device."
-      };
-    }
-
-    function showCameraFallback(err) {
-      const info = diagnoseCameraError(err);
-      document.getElementById("camErrBadge").textContent = info.badge;
-      document.getElementById("camErrTitle").textContent = info.title;
-      document.getElementById("camErrDesc").textContent = info.desc;
-      document.getElementById("camErrFix").textContent = info.fix;
-
-      const openLink = document.getElementById("openFullPageLink");
-      const copyBtn = document.getElementById("copyLinkBtn");
-      const href = window.location.href || "";
-      if (/^https?:\/\//i.test(href)) {
-        openLink.href = href;
-        openLink.style.display = "inline-flex";
-        copyBtn.style.display = "inline-flex";
-      } else {
-        openLink.style.display = "none";
-        copyBtn.style.display = "none";
-      }
-
-      camFallback.classList.add("show");
-    }
-
-    function hideCameraFallback() {
-      camFallback.classList.remove("show");
-    }
-
-    function stopCamera() {
-      if (state.stream) {
-        state.stream.getTracks().forEach(t => t.stop());
-        state.stream = null;
-      }
-      camVideo.srcObject = null;
-    }
 
     async function startCamera() {
       stopCamera();
-      hideCameraFallback();
-
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showCameraFallback({ name: "NotSupportedError", message: "getUserMedia is not available in this browser." });
+        camStatusEl.textContent = "Browser tidak mendukung akses kamera.";
         return;
       }
-
-      const attempts = [];
-      if (state.devices.length > 0 && state.devices[state.deviceIndex]) {
-        attempts.push({ video: { deviceId: { exact: state.devices[state.deviceIndex].deviceId } }, audio: false });
+      try {
+        camStatusEl.textContent = "Meminta izin kamera...";
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: state.facingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
+          audio: false
+        });
+        videoEl.srcObject = stream;
+        videoEl.style.filter = state.filter;
+        videoEl.classList.toggle("mirrored", state.mirrored);
+        camStatusEl.textContent = "Kamera aktif.";
+      } catch (err) {
+        camStatusEl.textContent = "Kamera belum diizinkan atau tidak tersedia: " + err.message;
       }
-      attempts.push({ video: { facingMode: state.facingMode }, audio: false });
-      attempts.push({ video: true, audio: false });
-
-      let lastErr = null;
-      for (const constraints of attempts) {
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia(constraints);
-          state.stream = stream;
-          camVideo.srcObject = stream;
-          await new Promise(resolve => {
-            if (camVideo.readyState >= 1) return resolve();
-            camVideo.addEventListener("loadedmetadata", resolve, { once: true });
-          });
-          await camVideo.play().catch(() => {});
-          hideCameraFallback();
-
-          try {
-            const all = await navigator.mediaDevices.enumerateDevices();
-            state.devices = all.filter(d => d.kind === "videoinput");
-          } catch (_) {}
-          return;
-        } catch (err) {
-          lastErr = err;
-        }
-      }
-
-      showCameraFallback(lastErr || new Error("Unable to open camera"));
     }
 
-    document.getElementById("retryCamBtn").addEventListener("click", () => {
-      unlockAudio();
-      startCamera();
-    });
-
-    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        captureStatus.textContent = "Link copied.";
-      } catch (_) {
-        captureStatus.textContent = "Could not copy link automatically.";
+    function stopCamera() {
+      if (stream) {
+        stream.getTracks().forEach((t) => t.stop());
+        stream = null;
       }
-    });
+    }
 
     document.getElementById("switchCamBtn").addEventListener("click", () => {
-      unlockAudio();
-      if (state.devices.length > 1) {
-        state.deviceIndex = (state.deviceIndex + 1) % state.devices.length;
-      } else {
-        state.facingMode = state.facingMode === "user" ? "environment" : "user";
-      }
+      state.facingMode = state.facingMode === "user" ? "environment" : "user";
       startCamera();
     });
 
-    const mirrorToggleBtn = document.getElementById("mirrorToggleBtn");
-    mirrorToggleBtn.addEventListener("click", () => {
+    document.getElementById("mirrorBtn").addEventListener("click", (e) => {
       state.mirrored = !state.mirrored;
-      camVideo.classList.toggle("mirrored", state.mirrored);
-      mirrorToggleBtn.textContent = `Mirror: ${state.mirrored ? "On" : "Off"}`;
+      videoEl.classList.toggle("mirrored", state.mirrored);
+      e.target.textContent = `Mirror: ${state.mirrored ? "On" : "Off"}`;
     });
 
-    // Filter chips
-    document.querySelectorAll("#filterChips .chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.remove("active"));
-        chip.classList.add("active");
-        state.filter = chip.dataset.filter;
-        camVideo.style.filter = state.filter;
-        if (state.step === 4) renderFinalStrip();
+    const TIMER_MODES = [0, 3, 5];
+    document.getElementById("timerCycleBtn").addEventListener("click", (e) => {
+      const idx = TIMER_MODES.indexOf(state.timerSec);
+      state.timerSec = TIMER_MODES[(idx + 1) % TIMER_MODES.length];
+      e.target.textContent = state.timerSec === 0 ? "No timer" : `${state.timerSec}s timer`;
+    });
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        videoEl.style.filter = state.filter;
       });
     });
-
-    // Photo upload fallback
-    const photoUploadInput = document.getElementById("photoUploadInput");
-    document.getElementById("uploadPhotosFallbackBtn").addEventListener("click", () => photoUploadInput.click());
-    photoUploadInput.addEventListener("change", e => {
-      const files = Array.from(e.target.files || []);
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = () => addShotDataUrl(reader.result);
-        reader.readAsDataURL(file);
-      });
-      photoUploadInput.value = "";
-    });
-
-    function addShotDataUrl(dataUrl) {
-      const needed = LAYOUTS[state.layoutKey].slots.length;
-      const img = new Image();
-      img.onload = () => {
-        const item = { dataUrl, img, zoom: 100, panX: 0, panY: 0 };
-        if (state.shots.length < needed) {
-          state.shots.push(item);
-        } else {
-          state.shots[state.selectedSlot % needed] = item;
-        }
-        updateShotProgress();
-        renderThumbs();
-      };
-      img.src = dataUrl;
-    }
 
     function captureCurrentFrame() {
-      if (!state.stream || camVideo.videoWidth === 0) return;
-      const w = camVideo.videoWidth;
-      const h = camVideo.videoHeight;
-      const canvas = document.createElement("canvas");
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext("2d");
-      ctx.filter = state.filter;
+      if (!videoEl.videoWidth || !videoEl.videoHeight) return null;
+      const c = document.createElement("canvas");
+      c.width = videoEl.videoWidth;
+      c.height = videoEl.videoHeight;
+      const ctx = c.getContext("2d");
+      ctx.filter = state.filter || "none";
       if (state.mirrored) {
-        ctx.translate(w, 0);
+        ctx.translate(c.width, 0);
         ctx.scale(-1, 1);
       }
-      ctx.drawImage(camVideo, 0, 0, w, h);
-
-      flashOverlay.classList.add("active");
-      setTimeout(() => flashOverlay.classList.remove("active"), 170);
-      playBeep(1120, 0.12);
-
-      addShotDataUrl(canvas.toDataURL("image/png"));
+      ctx.drawImage(videoEl, 0, 0, c.width, c.height);
+      return c.toDataURL("image/jpeg", 0.9);
     }
 
-    function wait(ms) {
-      return new Promise(resolve => setTimeout(resolve, ms));
+    function runCountdown(seconds) {
+      return new Promise((resolve) => {
+        if (!seconds) return resolve();
+        const badge = document.getElementById("countdownBadge");
+        let current = seconds;
+        badge.textContent = current;
+        badge.classList.add("show");
+
+        const interval = setInterval(() => {
+          current -= 1;
+          if (current <= 0) {
+            clearInterval(interval);
+            badge.classList.remove("show");
+            resolve();
+          } else {
+            badge.textContent = current;
+          }
+        }, 1000);
+      });
     }
 
-    async function runCountdown(seconds) {
-      countdownBadge.classList.add("show");
-      for (let i = seconds; i >= 1; i--) {
-        countdownBadge.textContent = String(i);
-        playBeep(760, 0.08);
-        await wait(1000);
+    function getTargetSlotIndex() {
+      const count = getSelectedLayout().count;
+      if (state.retakeIndex !== null && state.retakeIndex < count) {
+        return state.retakeIndex;
       }
-      countdownBadge.classList.remove("show");
+      for (let i = 0; i < count; i++) {
+        if (!state.shots[i]) return i;
+      }
+      return 0;
     }
 
-    document.getElementById("snapOneBtn").addEventListener("click", async () => {
+    async function takePhoto(useTimer) {
       if (state.busy) return;
-      unlockAudio();
       state.busy = true;
-      const sec = Number(document.getElementById("delaySelect").value) || 3;
-      await runCountdown(sec);
-      captureCurrentFrame();
-      state.busy = false;
+      try {
+        if (useTimer && state.timerSec > 0) {
+          await runCountdown(state.timerSec);
+        }
+        const dataUrl = captureCurrentFrame();
+        if (dataUrl) {
+          const idx = getTargetSlotIndex();
+          state.shots[idx] = dataUrl;
+          state.transforms[idx] = { x: 0, y: 0, scale: 1 };
+          if (state.retakeIndex === idx) {
+            state.retakeIndex = null;
+          }
+          renderShots();
+        }
+      } finally {
+        state.busy = false;
+      }
+    }
+
+    document.getElementById("startCountdownBtn").addEventListener("click", () => takePhoto(true));
+    document.getElementById("snapOneBtn").addEventListener("click", () => takePhoto(false));
+
+    document.getElementById("cancelRetakeBtn").addEventListener("click", () => {
+      state.retakeIndex = null;
+      renderShots();
     });
 
-    document.getElementById("startSequenceBtn").addEventListener("click", async () => {
-      if (state.busy) return;
-      unlockAudio();
-      const needed = LAYOUTS[state.layoutKey].slots.length;
-      state.shots = [];
-      renderThumbs();
-      state.busy = true;
-      const sec = Number(document.getElementById("delaySelect").value) || 3;
+    document.getElementById("clearShotsBtn").addEventListener("click", () => {
+      state.retakeIndex = null;
+      state.shots = [null, null, null, null];
+      state.transforms = [
+        { x: 0, y: 0, scale: 1 },
+        { x: 0, y: 0, scale: 1 },
+        { x: 0, y: 0, scale: 1 },
+        { x: 0, y: 0, scale: 1 }
+      ];
+      renderShots();
+    });
 
-      for (let i = 0; i < needed; i++) {
-        captureStatus.textContent = `Get ready for photo ${i + 1} of ${needed}...`;
-        await runCountdown(sec);
-        captureCurrentFrame();
-        if (i < needed - 1) await wait(450);
+    function renderShots() {
+      const layout = getSelectedLayout();
+      const shotsGrid = document.getElementById("shotsGrid");
+      shotsGrid.innerHTML = "";
+
+      const activeCount = state.shots.slice(0, layout.count).filter(Boolean).length;
+      document.getElementById("captureSub").textContent =
+        `Captured ${activeCount} of ${layout.count} photos for ${layout.name}.`;
+
+      const banner = document.getElementById("retakeBanner");
+      const bannerText = document.getElementById("retakeBannerText");
+      if (state.retakeIndex !== null && state.retakeIndex < layout.count) {
+        banner.classList.add("show");
+        bannerText.textContent = `Mode Retake aktif: klik Start Countdown / Snap 1 Photo untuk mengganti Foto #${state.retakeIndex + 1}`;
+      } else {
+        banner.classList.remove("show");
       }
 
-      captureStatus.textContent = "All shots captured!";
-      state.busy = false;
-    });
+      for (let i = 0; i < layout.count; i++) {
+        const card = document.createElement("div");
+        const isRetaking = state.retakeIndex === i;
+        card.className = "shot-card" + (isRetaking ? " retaking" : "");
 
-    document.getElementById("retakeAllBtn").addEventListener("click", () => {
-      state.shots = [];
-      state.selectedSlot = 0;
-      updateShotProgress();
-      renderThumbs();
-      captureStatus.textContent = "";
-    });
+        const imgHtml = state.shots[i]
+          ? `<img class="shot-thumb" src="${state.shots[i]}" alt="Foto ${i + 1}" />`
+          : `<div class="shot-thumb" style="display:flex;align-items:center;justify-content:center;color:#6e655e;font-size:0.8rem;">Kosong</div>`;
 
-    function updateShotProgress() {
-      const needed = LAYOUTS[state.layoutKey].slots.length;
-      shotProgressText.textContent = `Captured ${Math.min(state.shots.length, needed)} of ${needed} photos for ${LAYOUTS[state.layoutKey].name}.`;
+        const retakeBtnHtml = state.shots[i]
+          ? `<button type="button" class="btn small retake-btn">${isRetaking ? "Retaking..." : "Retake"}</button>`
+          : "";
+
+        card.innerHTML = `
+          ${imgHtml}
+          <div class="shot-footer">
+            <span class="shot-label">Foto #${i + 1}</span>
+            ${retakeBtnHtml}
+          </div>
+        `;
+
+        const rBtn = card.querySelector(".retake-btn");
+        if (rBtn) {
+          rBtn.addEventListener("click", () => {
+            state.retakeIndex = state.retakeIndex === i ? null : i;
+            renderShots();
+          });
+        }
+
+        shotsGrid.appendChild(card);
+      }
     }
 
-    function renderThumbs() {
-      const needed = LAYOUTS[state.layoutKey].slots.length;
-      thumbsGrid.innerHTML = "";
-      for (let i = 0; i < needed; i++) {
+    // Step 4: Adjust & Render Final Canvas
+    function renderAdjustGrid() {
+      const layout = getSelectedLayout();
+      const grid = document.getElementById("adjustGrid");
+      grid.innerHTML = "";
+
+      for (let i = 0; i < layout.count; i++) {
+        const t = state.transforms[i] || { x: 0, y: 0, scale: 1 };
         const box = document.createElement("div");
-        box.className = "thumb-slot";
+        box.className = "adjust-slot";
+
+        const vp = document.createElement("div");
+        vp.className = "adjust-viewport";
+
         if (state.shots[i]) {
           const img = document.createElement("img");
-          img.src = state.shots[i].dataUrl;
-          box.appendChild(img);
-        } else {
-          box.textContent = `Slot ${i + 1}`;
-        }
-        thumbsGrid.appendChild(box);
-      }
-    }
+          img.src = state.shots[i];
+          img.style.width = "100%";
+          img.style.height = "100%";
+          img.style.objectFit = "cover";
+          img.style.transform = `translate(calc(-50% + ${t.x}px), calc(-50% + ${t.y}px)) scale(${t.scale})`;
 
-    // Step 4: Drag & zoom per photo
-    let dragState = null;
+          let dragging = false;
+          let startX = 0;
+          let startY = 0;
 
-    function renderFinalStrip() {
-      const layout = LAYOUTS[state.layoutKey];
-      const scale = layout.previewW / layout.width;
-      const boxW = layout.previewW;
-      const boxH = layout.previewH;
-
-      finalStripBox.style.width = `${boxW}px`;
-      finalStripBox.style.height = `${boxH}px`;
-      finalStripBox.innerHTML = "";
-
-      layout.slots.forEach((slot, idx) => {
-        const slotEl = document.createElement("div");
-        slotEl.className = "photo-slot-interactive" + (state.selectedSlot === idx ? " selected" : "");
-        slotEl.style.left = `${slot.x * 100}%`;
-        slotEl.style.top = `${slot.y * 100}%`;
-        slotEl.style.width = `${slot.w * 100}%`;
-        slotEl.style.height = `${slot.h * 100}%`;
-        slotEl.style.background = "#e9e2d8";
-
-        const shot = state.shots[idx];
-        if (shot && shot.img) {
-          const slotPxW = slot.w * boxW;
-          const slotPxH = slot.h * boxH;
-          const imgRatio = shot.img.naturalWidth / shot.img.naturalHeight;
-          const slotRatio = slotPxW / slotPxH;
-
-          let baseW, baseH;
-          if (imgRatio > slotRatio) {
-            baseH = slotPxH;
-            baseW = slotPxH * imgRatio;
-          } else {
-            baseW = slotPxW;
-            baseH = slotPxW / imgRatio;
-          }
-
-          const zoomFactor = (shot.zoom || 100) / 100;
-          const imgEl = document.createElement("img");
-          imgEl.src = shot.dataUrl;
-          imgEl.style.width = `${baseW}px`;
-          imgEl.style.height = `${baseH}px`;
-          imgEl.style.filter = state.filter;
-          imgEl.style.transform = `translate(-50%, -50%) translate(${shot.panX * scale}px, ${shot.panY * scale}px) scale(${zoomFactor})`;
-          slotEl.appendChild(imgEl);
-        }
-
-        slotEl.addEventListener("pointerdown", e => {
-          e.preventDefault();
-          state.selectedSlot = idx;
-          renderPhotoControls();
-          document.querySelectorAll(".photo-slot-interactive").forEach((el, i) => {
-            el.classList.toggle("selected", i === idx);
+          vp.addEventListener("pointerdown", (ev) => {
+            dragging = true;
+            startX = ev.clientX - t.x;
+            startY = ev.clientY - t.y;
+            vp.setPointerCapture(ev.pointerId);
           });
 
-          if (!state.shots[idx]) return;
-          slotEl.setPointerCapture(e.pointerId);
-          dragState = {
-            slotIdx: idx,
-            startX: e.clientX,
-            startY: e.clientY,
-            origPanX: state.shots[idx].panX,
-            origPanY: state.shots[idx].panY,
-            scale
+          vp.addEventListener("pointermove", (ev) => {
+            if (!dragging) return;
+            t.x = ev.clientX - startX;
+            t.y = ev.clientY - startY;
+            img.style.transform = `translate(calc(-50% + ${t.x}px), calc(-50% + ${t.y}px)) scale(${t.scale})`;
+          });
+
+          const endDrag = () => {
+            if (!dragging) return;
+            dragging = false;
+            renderFinalCanvas();
           };
-        });
-
-        slotEl.addEventListener("pointermove", e => {
-          if (!dragState || dragState.slotIdx !== idx) return;
-          const dx = (e.clientX - dragState.startX) / dragState.scale;
-          const dy = (e.clientY - dragState.startY) / dragState.scale;
-          state.shots[idx].panX = dragState.origPanX + dx;
-          state.shots[idx].panY = dragState.origPanY + dy;
-          renderFinalStrip();
-        });
-
-        slotEl.addEventListener("pointerup", () => {
-          dragState = null;
-        });
-
-        slotEl.addEventListener("wheel", e => {
-          if (!state.shots[idx]) return;
-          e.preventDefault();
-          state.selectedSlot = idx;
-          const delta = e.deltaY < 0 ? 10 : -10;
-          state.shots[idx].zoom = Math.max(100, Math.min(300, (state.shots[idx].zoom || 100) + delta));
-          renderPhotoControls();
-          renderFinalStrip();
-        }, { passive: false });
-
-        finalStripBox.appendChild(slotEl);
-      });
-
-      if (state.caption.trim()) {
-        const capEl = document.createElement("div");
-        capEl.className = "strip-caption";
-        capEl.textContent = state.caption.trim();
-        finalStripBox.appendChild(capEl);
-      }
-
-      if (state.frameUrl) {
-        const fImg = document.createElement("img");
-        fImg.src = state.frameUrl;
-        fImg.className = "strip-frame-img";
-        const effectiveOpacity = state.peekFrame ? Math.min(25, state.frameOpacity) : state.frameOpacity;
-        fImg.style.opacity = String(effectiveOpacity / 100);
-        fImg.style.transform = getFrameTransformCss();
-        finalStripBox.appendChild(fImg);
-      }
-    }
-
-    function renderPhotoControls() {
-      const needed = LAYOUTS[state.layoutKey].slots.length;
-      if (state.selectedSlot >= needed) state.selectedSlot = 0;
-
-      document.getElementById("editingBadge").textContent = `Editing Photo ${state.selectedSlot + 1} of ${needed}`;
-      const selectRow = document.getElementById("photoSelectButtons");
-      selectRow.innerHTML = "";
-      for (let i = 0; i < needed; i++) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "chip" + (state.selectedSlot === i ? " active" : "");
-        b.textContent = `Photo ${i + 1}`;
-        b.addEventListener("click", () => {
-          state.selectedSlot = i;
-          renderPhotoControls();
-          renderFinalStrip();
-        });
-        selectRow.appendChild(b);
-      }
-
-      const shot = state.shots[state.selectedSlot];
-      const zoomVal = shot ? shot.zoom : 100;
-      document.getElementById("photoZoomRange").value = String(zoomVal);
-      document.getElementById("photoZoomVal").textContent = `${zoomVal}%`;
-    }
-
-    document.getElementById("photoZoomRange").addEventListener("input", e => {
-      const z = Number(e.target.value);
-      document.getElementById("photoZoomVal").textContent = `${z}%`;
-      const shot = state.shots[state.selectedSlot];
-      if (shot) {
-        shot.zoom = z;
-        renderFinalStrip();
-      }
-    });
-
-    document.getElementById("resetPhotoBtn").addEventListener("click", () => {
-      const shot = state.shots[state.selectedSlot];
-      if (shot) {
-        shot.zoom = 100;
-        shot.panX = 0;
-        shot.panY = 0;
-        renderPhotoControls();
-        renderFinalStrip();
-      }
-    });
-
-    document.getElementById("resetAllPhotosBtn").addEventListener("click", () => {
-      state.shots.forEach(s => {
-        s.zoom = 100;
-        s.panX = 0;
-        s.panY = 0;
-      });
-      renderPhotoControls();
-      renderFinalStrip();
-    });
-
-    const peekFrameBtn = document.getElementById("peekFrameBtn");
-    peekFrameBtn.addEventListener("click", () => {
-      state.peekFrame = !state.peekFrame;
-      peekFrameBtn.textContent = `Peek Frame: ${state.peekFrame ? "On" : "Off"}`;
-      renderFinalStrip();
-    });
-
-    document.getElementById("captionInput").addEventListener("input", e => {
-      state.caption = e.target.value;
-      renderFinalStrip();
-    });
-
-    function buildExportCanvas() {
-      const layout = LAYOUTS[state.layoutKey];
-      const canvas = document.createElement("canvas");
-      canvas.width = layout.width;
-      canvas.height = layout.height;
-      const ctx = canvas.getContext("2d");
-
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      layout.slots.forEach((slot, idx) => {
-        const sx = slot.x * canvas.width;
-        const sy = slot.y * canvas.height;
-        const sw = slot.w * canvas.width;
-        const sh = slot.h * canvas.height;
-
-        ctx.fillStyle = "#ebe5dc";
-        ctx.fillRect(sx, sy, sw, sh);
-
-        const shot = state.shots[idx];
-        if (shot && shot.img) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(sx, sy, sw, sh);
-          ctx.clip();
-
-          const imgRatio = shot.img.naturalWidth / shot.img.naturalHeight;
-          const slotRatio = sw / sh;
-          let baseW, baseH;
-          if (imgRatio > slotRatio) {
-            baseH = sh;
-            baseW = sh * imgRatio;
-          } else {
-            baseW = sw;
-            baseH = sw / imgRatio;
-          }
-
-          const zoomFactor = (shot.zoom || 100) / 100;
-          const drawW = baseW * zoomFactor;
-          const drawH = baseH * zoomFactor;
-          const centerX = sx + sw / 2 + (shot.panX || 0);
-          const centerY = sy + sh / 2 + (shot.panY || 0);
-
-          ctx.filter = state.filter;
-          ctx.drawImage(shot.img, centerX - drawW / 2, centerY - drawH / 2, drawW, drawH);
-          ctx.restore();
+          vp.addEventListener("pointerup", endDrag);
+          vp.addEventListener("pointercancel", endDrag);
+          vp.appendChild(img);
+        } else {
+          vp.innerHTML = `<div style="color:#aaa;height:100%;display:flex;align-items:center;justify-content:center;font-size:0.85rem;">Belum ada Foto #${i + 1}</div>`;
         }
-      });
 
-      if (state.caption.trim()) {
-        ctx.save();
-        ctx.fillStyle = "#231f1c";
-        ctx.font = `600 ${Math.round(canvas.width * 0.032)}px sans-serif`;
-        ctx.textAlign = "center";
-        ctx.fillText(state.caption.trim(), canvas.width / 2, canvas.height - canvas.height * 0.025);
-        ctx.restore();
+        const controls = document.createElement("div");
+        controls.className = "row";
+        controls.innerHTML = `
+          <span class="shot-label">Foto #${i + 1}</span>
+          <button type="button" class="btn small zoom-in">+</button>
+          <button type="button" class="btn small zoom-out">-</button>
+          <button type="button" class="btn small reset-pos">Reset</button>
+        `;
+
+        controls.querySelector(".zoom-in").addEventListener("click", () => {
+          t.scale = Math.min(2.5, +(t.scale + 0.15).toFixed(2));
+          renderAdjustGrid();
+          renderFinalCanvas();
+        });
+        controls.querySelector(".zoom-out").addEventListener("click", () => {
+          t.scale = Math.max(1, +(t.scale - 0.15).toFixed(2));
+          renderAdjustGrid();
+          renderFinalCanvas();
+        });
+        controls.querySelector(".reset-pos").addEventListener("click", () => {
+          state.transforms[i] = { x: 0, y: 0, scale: 1 };
+          renderAdjustGrid();
+          renderFinalCanvas();
+        });
+
+        box.appendChild(vp);
+        box.appendChild(controls);
+        grid.appendChild(box);
       }
-
-      if (state.frameImg) {
-        ctx.save();
-        ctx.globalAlpha = state.frameOpacity / 100;
-        const scale = state.frameScale / 100;
-        const fw = canvas.width * scale;
-        const fh = canvas.height * scale;
-        const fx = (canvas.width - fw) / 2 + state.frameOffsetX * (canvas.width / layout.previewW);
-        const fy = (canvas.height - fh) / 2 + state.frameOffsetY * (canvas.height / layout.previewH);
-        ctx.drawImage(state.frameImg, fx, fy, fw, fh);
-        ctx.restore();
-      }
-
-      return canvas;
     }
 
-    document.getElementById("downloadPngBtn").addEventListener("click", () => {
-      const canvas = buildExportCanvas();
-      const link = document.createElement("a");
-      link.download = "photobooth-strip.png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-      document.getElementById("exportStatus").textContent = "Downloaded photobooth-strip.png";
-    });
+    function loadImg(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
 
-    const shareBtn = document.getElementById("shareStripBtn");
-    if (navigator.canShare && navigator.share) {
-      shareBtn.style.display = "inline-flex";
-      shareBtn.addEventListener("click", async () => {
-        const canvas = buildExportCanvas();
-        canvas.toBlob(async blob => {
-          if (!blob) return;
-          const file = new File([blob], "photobooth-strip.png", { type: "image/png" });
+    async function renderFinalCanvas() {
+      const layout = getSelectedLayout();
+      const frame = getSelectedFrame();
+      const canvas = document.getElementById("finalCanvas");
+
+      const width = layout.pad * 2 + layout.cols * layout.slotW + (layout.cols - 1) * layout.gap;
+      const height = layout.pad * 2 + layout.rows * layout.slotH + (layout.rows - 1) * layout.gap;
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+
+      for (let i = 0; i < layout.count; i++) {
+        const col = i % layout.cols;
+        const row = Math.floor(i / layout.cols);
+        const x = layout.pad + col * (layout.slotW + layout.gap);
+        const y = layout.pad + row * (layout.slotH + layout.gap);
+
+        ctx.fillStyle = "#efe8de";
+        ctx.fillRect(x, y, layout.slotW, layout.slotH);
+
+        if (state.shots[i]) {
           try {
-            if (navigator.canShare({ files: [file] })) {
-              await navigator.share({ files: [file], title: "Photobooth" });
-            }
-          } catch (_) {}
-        }, "image/png");
-      });
+            const img = await loadImg(state.shots[i]);
+            const t = state.transforms[i] || { x: 0, y: 0, scale: 1 };
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(x, y, layout.slotW, layout.slotH);
+            ctx.clip();
+
+            const coverScale = Math.max(layout.slotW / img.width, layout.slotH / img.height) * t.scale;
+            const drawW = img.width * coverScale;
+            const drawH = img.height * coverScale;
+            const drawX = x + layout.slotW / 2 - drawW / 2 + t.x * 2;
+            const drawY = y + layout.slotH / 2 - drawH / 2 + t.y * 2;
+
+            ctx.drawImage(img, drawX, drawY, drawW, drawH);
+            ctx.restore();
+          } catch (e) {
+            console.error(e);
+          }
+        }
+      }
+
+      if (frame && frame.dataUrl) {
+        try {
+          const frameImg = await loadImg(frame.dataUrl);
+          ctx.drawImage(frameImg, 0, 0, width, height);
+        } catch (e) {
+          console.error(e);
+        }
+      }
     }
 
-    // Keyboard shortcut on Step 3
-    window.addEventListener("keydown", e => {
-      if (state.step === 3 && (e.code === "Space" || e.code === "Enter") && document.activeElement.tagName !== "BUTTON" && document.activeElement.tagName !== "SELECT") {
-        e.preventDefault();
-        document.getElementById("snapOneBtn").click();
-      }
+    document.getElementById("renderBtn").addEventListener("click", renderFinalCanvas);
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      renderFinalCanvas().then(() => {
+        const canvas = document.getElementById("finalCanvas");
+        const link = document.createElement("a");
+        link.download = `photobooth-${Date.now()}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      });
     });
 
-    // Initial setup
-    renderLayoutPreview();
-    updateShotProgress();
-    renderThumbs();
+    renderLayouts();
+    renderFrames();
+    renderShots();
   </script>
 </body>
 </html>
